@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CypherScan - Neural-Powered Security Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Cypher Initialization Screen -->
+    <div id="cypherInit" class="cypher-init">
+        <div class="ascii-logo">
+            <div class="ascii-text" id="asciiLogo">
+                 ██████╗██╗   ██╗██████╗ ██╗  ██╗███████╗██████╗ 
+                ██╔════╝╚██╗ ██╔╝██╔══██╗██║  ██║██╔════╝██╔══██╗
+                ██║      ╚████╔╝ ██████╔╝███████║█████╗  ██████╔╝
+                ██║       ╚██╔╝  ██╔═══╝ ██╔══██║██╔══╝  ██╔══██╗
+                ╚██████╗   ██║   ██║     ██║  ██║███████╗██║  ██║
+                 ╚═════╝   ╚═╝   ╚═╝     ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
+            </div>
+            <div class="neural-subtitle">NEURAL-POWERED SECURITY INTELLIGENCE</div>
+            <div class="quantum-loader">
+                <div class="quantum-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="init-text">Initializing Neural Networks...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Portal -->
+    <div id="authPortal" class="auth-portal hidden">
+        <div class="neural-background"></div>
+        <div class="holographic-login">
+            <div class="holo-header">
+                <div class="cypher-badge">CYPHER</div>
+                <h2 id="authTitle">Neural Authentication Required</h2>
+                <p class="auth-subtitle">Quantum-encrypted access portal</p>
+            </div>
+            <form id="authForm" class="holo-form">
+                <div class="neural-input-group">
+                    <label for="email">Agent ID</label>
+                    <input type="text" id="email" class="neural-input" placeholder="demo" value="demo">
+                </div>
+                <div class="neural-input-group">
+                    <label for="password">Neural Key</label>
+                    <input type="password" id="password" class="neural-input" placeholder="demo" value="demo">
+                </div>
+                <div id="confirmPasswordGroup" class="neural-input-group hidden">
+                    <label for="confirmPassword">Confirm Neural Key</label>
+                    <input type="password" id="confirmPassword" class="neural-input">
+                </div>
+                <button type="submit" class="cypher-btn primary" id="authSubmit">
+                    <span class="btn-text">Engage Neural Interface</span>
+                    <span class="btn-glow"></span>
+                </button>
+                <div class="auth-mode-toggle">
+                    <span id="authModeText">New to CypherScan?</span>
+                    <a href="#" id="authModeLink">Initialize Agent Profile</a>
+                </div>
+                <div class="demo-notice">
+                    <div class="status neural-demo">Demo Mode Active - Any credentials accepted</div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Command Center -->
+    <div id="commandCenter" class="command-center hidden">
+        <!-- Neural Navigation Sidebar -->
+        <aside class="neural-nav">
+            <div class="nav-header">
+                <div class="cypher-logo">
+                    <span class="logo-symbol">⬢</span>
+                    <span class="logo-text">CYPHER</span>
+                </div>
+                <button class="nav-collapse" id="navCollapse">⌘</button>
+            </div>
+            <nav class="neural-menu">
+                <div class="menu-section">
+                    <div class="section-title">COMMAND</div>
+                    <a href="#" class="menu-link active" data-page="command">
+                        <span class="link-icon">⬢</span>
+                        <span class="link-text">Command Center</span>
+                        <div class="neural-pulse"></div>
+                    </a>
+                    <a href="#" class="menu-link" data-page="quantum">
+                        <span class="link-icon">⧬</span>
+                        <span class="link-text">Quantum Scanner</span>
+                    </a>
+                    <a href="#" class="menu-link" data-page="threats">
+                        <span class="link-icon">⚡</span>
+                        <span class="link-text">Threat Intel</span>
+                    </a>
+                </div>
+                <div class="menu-section">
+                    <div class="section-title">ANALYSIS</div>
+                    <a href="#" class="menu-link" data-page="dna">
+                        <span class="link-icon">⚛</span>
+                        <span class="link-text">Security DNA</span>
+                    </a>
+                    <a href="#" class="menu-link" data-page="neural">
+                        <span class="link-icon">◈</span>
+                        <span class="link-text">Neural Scans</span>
+                    </a>
+                    <a href="#" class="menu-link" data-page="ai">
+                        <span class="link-icon">🤖</span>
+                        <span class="link-text">ARIA Assistant</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="neural-status">
+                <div class="status-item">
+                    <span class="status-label">Neural Health</span>
+                    <div class="neural-heartbeat">
+                        <span class="heartbeat-line"></span>
+                        <span class="heartbeat-value">98.4%</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Interface -->
+        <main class="main-interface">
+            <!-- Command Header -->
+            <header class="command-header">
+                <div class="header-left">
+                    <button class="cypher-btn secondary" id="navToggle">☰</button>
+                    <div class="neural-search">
+                        <input type="text" placeholder="Search quantum threats..." class="search-input">
+                        <span class="search-neural">◈</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="cypher-score">
+                        <span class="score-label">Cypher Score</span>
+                        <span class="score-value" id="cypherScore">847</span>
+                    </div>
+                    <div class="threat-radar" id="threatRadar">
+                        <div class="radar-sweep"></div>
+                        <div class="radar-blip"></div>
+                    </div>
+                    <div class="agent-profile" id="agentProfile">
+                        <div class="agent-avatar">◈</div>
+                        <span class="agent-name">Agent Alpha</span>
+                        <div class="agent-menu hidden" id="agentMenu">
+                            <a href="#" class="menu-item">Neural Profile</a>
+                            <a href="#" class="menu-item">Quantum Settings</a>
+                            <a href="#" class="menu-item" id="logoutAgent">Disconnect</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Command Center Page -->
+            <div id="commandPage" class="page active">
+                <div class="page-header">
+                    <h1>Command Center</h1>
+                    <p class="page-subtitle">Mission Control for Neural Security Operations</p>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="quantum-actions">
+                    <button class="action-btn primary" id="initQuantumScan">
+                        <span class="btn-icon">⧬</span>
+                        <span>Initiate Quantum Scan</span>
+                        <div class="btn-neural-glow"></div>
+                    </button>
+                    <button class="action-btn secondary" id="viewThreatDNA">
+                        <span class="btn-icon">⚛</span>
+                        <span>Analyze Security DNA</span>
+                    </button>
+                    <button class="action-btn tertiary" id="consultARIA">
+                        <span class="btn-icon">🤖</span>
+                        <span>Consult ARIA</span>
+                    </button>
+                </div>
+
+                <!-- Neural Metrics Grid -->
+                <div class="neural-metrics">
+                    <div class="metric-card quantum">
+                        <div class="metric-header">
+                            <h3>Cypher Score</h3>
+                            <span class="metric-symbol">⬢</span>
+                        </div>
+                        <div class="metric-value" id="mainCypherScore">847</div>
+                        <div class="metric-change positive">+12 since last scan</div>
+                        <div class="metric-neural-line"></div>
+                    </div>
+                    <div class="metric-card threat">
+                        <div class="metric-header">
+                            <h3>Threat Velocity</h3>
+                            <span class="metric-symbol">⚡</span>
+                        </div>
+                        <div class="metric-value" id="threatVelocity">-12.5</div>
+                        <div class="metric-change positive">Threats decreasing</div>
+                        <div class="metric-neural-line"></div>
+                    </div>
+                    <div class="metric-card neural">
+                        <div class="metric-header">
+                            <h3>Neural Trust</h3>
+                            <span class="metric-symbol">◈</span>
+                        </div>
+                        <div class="metric-value" id="neuralTrust">94.2%</div>
+                        <div class="metric-change neutral">Stable neural state</div>
+                        <div class="metric-neural-line"></div>
+                    </div>
+                    <div class="metric-card quantum-stability">
+                        <div class="metric-header">
+                            <h3>Quantum Stability</h3>
+                            <span class="metric-symbol">⧬</span>
+                        </div>
+                        <div class="metric-value" id="quantumStability">89.7%</div>
+                        <div class="metric-change warning">Fluctuating</div>
+                        <div class="metric-neural-line"></div>
+                    </div>
+                </div>
+
+                <!-- Command Dashboard Grid -->
+                <div class="command-grid">
+                    <div class="neural-chart-container" style="position: relative; height: 400px;">
+                        <h3>Threat Emergence Timeline</h3>
+                        <canvas id="threatChart"></canvas>
+                    </div>
+                    <div class="recent-neural-activity">
+                        <h3>Recent Neural Activity</h3>
+                        <div class="activity-stream" id="neuralActivity">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quantum Scanner Page -->
+            <div id="quantumPage" class="page">
+                <div class="page-header">
+                    <h1>Quantum Scanner</h1>
+                    <p class="page-subtitle">Multi-dimensional threat detection system</p>
+                </div>
+                
+                <div class="scan-profiles-grid" id="scanProfiles">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Threat Intelligence Page -->
+            <div id="threatsPage" class="page">
+                <div class="page-header">
+                    <h1>Threat Intelligence</h1>
+                    <div class="threat-filter">
+                        <select class="neural-select" id="threatFilter">
+                            <option value="">All Classifications</option>
+                            <option value="Quantum Critical">Quantum Critical</option>
+                            <option value="Neural High">Neural High</option>
+                            <option value="Neural Medium">Neural Medium</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="threat-constellation" id="threatList">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Security DNA Page -->
+            <div id="dnaPage" class="page">
+                <div class="page-header">
+                    <h1>Security DNA Analysis</h1>
+                    <p class="page-subtitle">Genetic-style security architecture mapping</p>
+                </div>
+                
+                <div class="dna-visualization">
+                    <div class="dna-helix" id="securityHelix">
+                        <div class="helix-strand left"></div>
+                        <div class="helix-strand right"></div>
+                        <div class="dna-base-pairs" id="basePairs">
+                            <!-- Generated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="dna-analysis" id="dnaAnalysis">
+                        <h3>Security Genome Analysis</h3>
+                        <div class="genome-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Attack Surface Density</span>
+                                <span class="stat-value">0.34</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Security Entropy</span>
+                                <span class="stat-value">0.67</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neural Scans Page -->
+            <div id="neuralPage" class="page">
+                <div class="page-header">
+                    <h1>Neural Scan History</h1>
+                </div>
+                
+                <div class="neural-scan-grid" id="neuralScans">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- ARIA Assistant Page -->
+            <div id="aiPage" class="page">
+                <div class="page-header">
+                    <h1>ARIA - Adaptive Risk Intelligence Assistant</h1>
+                    <p class="page-subtitle">Your quantum-powered security companion</p>
+                </div>
+                
+                <div class="aria-interface">
+                    <div class="aria-avatar">
+                        <div class="avatar-core">🤖</div>
+                        <div class="neural-rings">
+                            <div class="ring"></div>
+                            <div class="ring"></div>
+                            <div class="ring"></div>
+                        </div>
+                    </div>
+                    <div class="aria-chat" id="ariaChat">
+                        <div class="chat-message aria">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>Hello! I'm ARIA, your Adaptive Risk Intelligence Assistant. I can help you understand threats, analyze vulnerabilities, and guide remediation strategies. How can I assist you today?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="aria-input">
+                        <input type="text" id="ariaInput" placeholder="Ask ARIA about your security posture..." class="chat-input">
+                        <button class="send-btn" id="ariaSend">Send</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quantum Scan Configuration Modal -->
+    <div id="quantumScanModal" class="modal hidden">
+        <div class="modal-content quantum">
+            <div class="modal-header">
+                <h2>Configure Quantum Scan</h2>
+                <button class="modal-close" id="quantumScanClose">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="quantumScanForm">
+                    <div class="neural-input-group">
+                        <label>Target Quantum Space</label>
+                        <input type="text" id="scanTarget" class="neural-input" placeholder="https://target.quantum.space" required>
+                    </div>
+                    <div class="neural-input-group">
+                        <label>Scan Profile</label>
+                        <select id="scanProfile" class="neural-select" required>
+                            <option value="">Select Neural Configuration</option>
+                        </select>
+                    </div>
+                    <div class="neural-input-group">
+                        <label>Scan Designation (Optional)</label>
+                        <input type="text" id="scanDesignation" class="neural-input" placeholder="Operation Quantum Storm">
+                    </div>
+                    <button type="submit" class="cypher-btn primary full-width">
+                        <span class="btn-text">Initiate Neural Scan</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Neural Scan Progress Modal -->
+    <div id="scanProgressModal" class="modal hidden">
+        <div class="modal-content neural-progress">
+            <div class="modal-header">
+                <h2>Neural Scanning in Progress</h2>
+                <button class="modal-close" id="scanProgressClose">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="scan-target-info">
+                    <h3 id="scanningTarget">Scanning: target.quantum.space</h3>
+                    <p id="scanStatus">Initializing quantum entanglement...</p>
+                </div>
+                <div class="neural-progress-bar">
+                    <div class="progress-fill" id="neuralProgress" style="width: 0%"></div>
+                    <div class="progress-neural-lines"></div>
+                </div>
+                <div class="progress-percentage" id="scanPercentage">0%</div>
+                <div class="matrix-logs" id="scanLogs">
+                    <div class="log-line">>>> Initializing neural networks...</div>
+                </div>
+                <div class="scan-controls">
+                    <button class="cypher-btn secondary" id="pauseNeural">Pause Neural Activity</button>
+                    <button class="cypher-btn danger" id="terminateNeural">Terminate Scan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Threat Detail Modal -->
+    <div id="threatModal" class="modal hidden">
+        <div class="modal-content threat-detail">
+            <div class="modal-header">
+                <h2 id="threatTitle">Threat Analysis</h2>
+                <button class="modal-close" id="threatClose">×</button>
+            </div>
+            <div class="modal-body" id="threatDetails">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
