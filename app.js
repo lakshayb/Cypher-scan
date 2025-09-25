@@ -10,6 +10,13 @@ class CypherScanState {
         this.filteredThreats = [];
         this.cypherScore = 847;
         this.neuralActivity = [];
+        this.agents = [
+            {
+                id: 'demo',
+                password: 'demo',
+                name: 'Agent Alpha'
+            }
+        ];
         
         // Import application data from JSON
         this.data = {
@@ -237,33 +244,60 @@ function initializeCypherSystem() {
 // Authentication System
 function handleAuthSubmit(event) {
     event.preventDefault();
-    
-    const email = $('email').value;
-    const password = $('password').value;
+    const email = $('email').value.trim();
+    const password = $('password').value.trim();
+    const confirmPassword = $('confirmPassword').value.trim();
     const submitBtn = $('authSubmit');
-    
-    // Simulate neural authentication
+    const isLoginMode = $('authTitle').textContent.includes('Authentication Required');
+
+    if (!email || !password) {
+        alert('Agent ID and Neural Key are required.');
+        return;
+    }
+
     const originalText = submitBtn.querySelector('.btn-text').textContent;
-    submitBtn.querySelector('.btn-text').textContent = 'Engaging Neural Interface...';
+    submitBtn.querySelector('.btn-text').textContent = isLoginMode ? 'Engaging Neural Interface...' : 'Initializing Profile...';
     submitBtn.disabled = true;
-    
+
     setTimeout(() => {
-        cypherState.isAuthenticated = true;
-        cypherState.currentAgent = { email, name: 'Agent Alpha' };
-        
-        hide('authPortal');
-        show('commandCenter');
-        
-        initializeCommandCenter();
-        
-        // Reset form
+        if (isLoginMode) {
+            // Login Mode
+            const agent = cypherState.agents.find(a => a.id === email && a.password === password);
+            if (agent) {
+                cypherState.isAuthenticated = true;
+                cypherState.currentAgent = agent;
+                hide('authPortal');
+                show('commandCenter');
+                initializeCommandCenter();
+                console.log('🔓 Neural authentication successful for Agent:', agent.name);
+            } else {
+                alert('Invalid Agent ID or Neural Key.');
+            }
+        } else {
+            // Registration Mode
+            if (password !== confirmPassword) {
+                alert('Neural Keys do not match.');
+            } else if (cypherState.agents.some(a => a.id === email)) {
+                alert('Agent ID already exists.');
+            } else {
+                const newAgent = {
+                    id: email,
+                    password: password,
+                    name: `Agent ${email.split('@')[0] || 'Newbie'}`
+                };
+                cypherState.agents.push(newAgent);
+                alert('Agent profile initialized successfully. Please log in.');
+                toggleAuthMode(); // Switch to login mode
+            }
+        }
+
+        // Reset form and button
         $('authForm').reset();
         submitBtn.querySelector('.btn-text').textContent = originalText;
         submitBtn.disabled = false;
-        
-        console.log('🔓 Neural authentication successful');
-    }, 2000);
+    }, 1500);
 }
+
 
 function toggleAuthMode() {
     const authTitle = $('authTitle');
@@ -300,6 +334,9 @@ function logoutAgent() {
 
 // Command Center Initialization
 function initializeCommandCenter() {
+    if (cypherState.currentAgent) {
+        document.querySelector('.agent-name').textContent = cypherState.currentAgent.name;
+    }
     updateNeuralMetrics();
     renderNeuralActivity();
     renderThreatChart();
@@ -945,9 +982,9 @@ function initializeEventListeners() {
         });
     }
     
-    const logoutAgent = $('logoutAgent');
-    if (logoutAgent) {
-        logoutAgent.addEventListener('click', (e) => {
+    const logoutBtn = $('logoutAgent');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
             e.preventDefault();
             logoutAgent();
         });
@@ -1023,19 +1060,18 @@ function initializeEventListeners() {
         });
     }
     
-    // Modal backdrop clicks
+    // Combined document click listener for closing menus and modals
     document.addEventListener('click', (e) => {
+        // Close modals on backdrop click
         if (e.target.classList.contains('modal')) {
             e.target.classList.add('hidden');
         }
-    });
-    
-    // Close menus when clicking outside
-    document.addEventListener('click', (e) => {
+
+        // Close agent menu when clicking outside
         const agentProfile = $('agentProfile');
         const agentMenu = $('agentMenu');
         
-        if (agentProfile && agentMenu && !agentProfile.contains(e.target)) {
+        if (agentProfile && agentMenu && !agentMenu.classList.contains('hidden') && !agentProfile.contains(e.target)) {
             agentMenu.classList.add('hidden');
         }
     });
